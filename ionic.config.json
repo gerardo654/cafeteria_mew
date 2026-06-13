@@ -1,0 +1,7 @@
+{
+  "name": "cafeteria-mew",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
