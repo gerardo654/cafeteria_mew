@@ -1,0 +1,126 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <button class="back-btn" (click)="goBack()">←</button>
+      <h1 class="page-title">Crear cuenta</h1>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="register-content">
+
+  <div class="bg-glow bg-glow--top"></div>
+  <div class="bg-glow bg-glow--bottom"></div>
+
+  <div class="register-wrapper">
+
+    <!-- Nombre -->
+    <div class="field-group">
+      <label class="field-label">Nombre completo</label>
+      <div class="input-wrapper">
+        <ion-input
+          type="text"
+          placeholder="Ana Oscura"
+          [(ngModel)]="name"
+          class="mew-input"
+          autocomplete="name"
+        ></ion-input>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="field-group">
+      <label class="field-label">Correo electrónico</label>
+      <div class="input-wrapper">
+        <ion-input
+          type="email"
+          placeholder="ana@correo.com"
+          [(ngModel)]="email"
+          class="mew-input"
+          autocomplete="email"
+        ></ion-input>
+      </div>
+    </div>
+
+    <!-- Teléfono -->
+    <div class="field-group">
+      <label class="field-label">Teléfono</label>
+      <div class="input-wrapper">
+        <ion-input
+          type="tel"
+          placeholder="+52 55 0000 0000"
+          [(ngModel)]="phone"
+          class="mew-input"
+          autocomplete="tel"
+        ></ion-input>
+      </div>
+    </div>
+
+    <!-- Contraseña -->
+    <div class="field-group">
+      <label class="field-label">Contraseña</label>
+      <div class="input-wrapper input-wrapper--password">
+        <ion-input
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Mínimo 8 caracteres"
+          [(ngModel)]="password"
+          class="mew-input"
+        ></ion-input>
+        <button class="toggle-password" (click)="togglePassword()" type="button">
+          {{ showPassword ? '🙈' : '👁️' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Confirmar contraseña -->
+    <div class="field-group">
+      <label class="field-label">Confirmar contraseña</label>
+      <div class="input-wrapper input-wrapper--password"
+        [class.input-wrapper--error]="confirmPassword && confirmPassword !== password">
+        <ion-input
+          [type]="showConfirm ? 'text' : 'password'"
+          placeholder="Repite tu contraseña"
+          [(ngModel)]="confirmPassword"
+          class="mew-input"
+        ></ion-input>
+        <button class="toggle-password" (click)="toggleConfirm()" type="button">
+          {{ showConfirm ? '🙈' : '👁️' }}
+        </button>
+      </div>
+      <p class="field-error" *ngIf="confirmPassword && confirmPassword !== password">
+        Las contraseñas no coinciden
+      </p>
+    </div>
+
+    <!-- Términos y condiciones -->
+    <div class="terms-row" (click)="acceptTerms = !acceptTerms">
+      <div class="mew-checkbox" [class.mew-checkbox--checked]="acceptTerms">
+        <span *ngIf="acceptTerms">✓</span>
+      </div>
+      <p class="terms-text">
+        Acepto los <span class="terms-link">Términos y Condiciones</span>
+        y la <span class="terms-link">Política de Privacidad</span>
+        de Cafetería Mew
+      </p>
+    </div>
+
+    <!-- Botón crear cuenta -->
+    <ion-button
+      expand="block"
+      class="btn-register"
+      (click)="onRegister()"
+      [disabled]="isLoading"
+    >
+      <span *ngIf="!isLoading">Crear cuenta</span>
+      <span *ngIf="isLoading">Creando cuenta...</span>
+    </ion-button>
+
+    <!-- Link a login -->
+    <p class="login-link">
+      ¿Ya tienes cuenta?
+      <span class="link-accent" (click)="goBack()">Inicia sesión</span>
+    </p>
+
+  </div>
+
+</ion-content>

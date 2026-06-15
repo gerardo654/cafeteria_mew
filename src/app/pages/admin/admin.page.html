@@ -1,0 +1,85 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <button class="back-btn" (click)="logout()">←</button>
+      <div class="header-title">
+        <h1 class="admin-title">Dashboard Admin</h1>
+        <p class="admin-subtitle">Cafetería Mew · {{ today }}</p>
+      </div>
+      <div class="live-badge" [class.live-badge--active]="isLive">
+        <span class="live-dot"></span>
+        LIVE
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="admin-content">
+
+  <div class="bg-glow bg-glow--top"></div>
+
+  <div class="admin-wrapper">
+
+    <!-- Métricas 2x2 -->
+    <div class="metrics-grid">
+      <div
+        class="metric-card"
+        *ngFor="let m of metrics"
+        [ngClass]="m.highlight ? 'metric-card--' + m.highlight : ''"
+      >
+        <div class="metric-top">
+          <span class="metric-icon">{{ m.icon }}</span>
+          <span
+            *ngIf="m.change !== 0"
+            class="metric-change"
+            [ngClass]="changeClass(m.change)"
+          >
+            {{ changeLabel(m.change) }}
+          </span>
+          <span
+            *ngIf="m.highlight === 'warning' && m.change === 0"
+            class="metric-badge metric-badge--warning"
+          >
+            2 críticos
+          </span>
+        </div>
+        <p class="metric-value">{{ m.value }}</p>
+        <p class="metric-label">{{ m.label }}</p>
+      </div>
+    </div>
+
+    <!-- Top Productos -->
+    <div class="section-card">
+      <h2 class="section-title">Top Productos 🏆</h2>
+
+      <div class="bar-list">
+        <div class="bar-row" *ngFor="let p of topProducts">
+          <span class="bar-name">{{ p.name }}</span>
+          <div class="bar-track">
+            <div
+              class="bar-fill"
+              [style.width.%]="p.sales"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Módulos -->
+    <div class="modules-section">
+      <h2 class="section-title">Módulos</h2>
+      <div class="modules-grid">
+        <div
+          class="module-card"
+          *ngFor="let mod of modules"
+          (click)="goToModule(mod.route)"
+        >
+          <span class="module-icon">{{ mod.icon }}</span>
+          <span class="module-label">{{ mod.label }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

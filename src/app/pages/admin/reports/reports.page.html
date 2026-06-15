@@ -1,0 +1,80 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <button class="back-btn" (click)="goBack()">←</button>
+      <div class="header-title">
+        <h1 class="page-title">Reportes</h1>
+        <p class="page-subtitle">Cafetería Mew</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="bg-glow bg-glow--top"></div>
+  <div class="page-wrapper">
+
+    <!-- Selector de periodo -->
+    <div class="period-tabs">
+      <button *ngFor="let p of periods" class="period-tab" [class.period-tab--active]="activePeriod === p.key" (click)="activePeriod = p.key">
+        {{ p.label }}
+      </button>
+    </div>
+
+    <!-- Resumen 2x2 -->
+    <div class="summary-grid">
+      <div class="summary-card" *ngFor="let c of summaryCards">
+        <span class="summary-icon">{{ c.icon }}</span>
+        <p class="summary-value">{{ c.value }}</p>
+        <p class="summary-label">{{ c.label }}</p>
+      </div>
+    </div>
+
+    <!-- Gráfica de barras semanal -->
+    <div class="section-card">
+      <h2 class="section-title">Ventas por día 📈</h2>
+      <div class="bar-chart">
+        <div class="bar-col" *ngFor="let d of weekSales">
+          <div class="bar-wrap">
+            <div class="bar-column" [style.height.%]="barHeight(d.amount)"></div>
+          </div>
+          <span class="bar-day">{{ d.day }}</span>
+          <span class="bar-amount">${{ d.amount / 1000 | number:'1.1-1' }}k</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Categorías -->
+    <div class="section-card">
+      <h2 class="section-title">Por categoría 🥧</h2>
+      <div class="cat-stats">
+        <div class="cat-stat" *ngFor="let c of categoryStats">
+          <div class="cat-stat-header">
+            <span>{{ c.emoji }} {{ c.label }}</span>
+            <span class="cat-percent">{{ c.percent }}%</span>
+          </div>
+          <div class="cat-track">
+            <div class="cat-fill" [style.width.%]="c.percent" [style.background]="c.color"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top productos -->
+    <div class="section-card">
+      <h2 class="section-title">Top ventas 🏆</h2>
+      <div class="top-list">
+        <div class="top-row" *ngFor="let item of topItems; let i = index">
+          <span class="top-rank">#{{ i + 1 }}</span>
+          <span class="top-emoji">{{ item.emoji }}</span>
+          <div class="top-info">
+            <p class="top-name">{{ item.name }}</p>
+            <p class="top-qty">{{ item.qty }} unidades</p>
+          </div>
+          <span class="top-revenue">{{ item.revenue }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

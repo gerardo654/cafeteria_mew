@@ -1,0 +1,81 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="header-icon">🐾</span>
+        <div>
+          <h1 class="menu-title">Menú</h1>
+          <p class="menu-subtitle">¿Qué vas a desear hoy?</p>
+        </div>
+      </div>
+      <button class="cart-btn" (click)="goToCart()">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </button>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+
+  <div class="bg-glow bg-glow--top"></div>
+
+  <!-- Buscador -->
+  <div class="search-wrapper">
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar bebida o alimento..."
+        [(ngModel)]="searchQuery"
+      />
+    </div>
+  </div>
+
+  <!-- Categorías -->
+  <div class="categories-scroll">
+    <button
+      *ngFor="let cat of categories"
+      class="cat-chip"
+      [class.cat-chip--active]="activeCategory === cat.key"
+      (click)="setCategory(cat.key)"
+    >
+      {{ cat.label }}
+    </button>
+  </div>
+
+  <!-- Grid de productos -->
+  <div class="products-grid">
+
+    <div
+      *ngFor="let item of filteredItems"
+      class="product-card"
+    >
+      <div class="product-emoji">{{ item.emoji }}</div>
+      <p class="product-name">{{ item.name }}</p>
+      <p class="product-price">${{ item.price }}</p>
+      <button class="add-btn" (click)="addToCart(item)">+</button>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="filteredItems.length === 0">
+      <p>🌑 No hay productos que coincidan</p>
+    </div>
+
+  </div>
+
+</ion-content>
+
+<!-- Tab Bar -->
+<div class="mew-tabbar">
+  <div class="tab-item tab-item--active">
+    <span class="tab-icon">☕</span>
+    <span class="tab-label">Menú</span>
+  </div>
+  <div class="tab-item" (click)="goToCart()">
+    <span class="tab-icon">🛒</span>
+    <span class="tab-label">Carrito</span>
+    <span class="tab-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+  </div>
+</div>

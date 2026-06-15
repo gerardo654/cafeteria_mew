@@ -1,0 +1,229 @@
+// =============================================
+// CAFETERÍA MEW — Login Page Styles
+// Tema: oscuro, púrpura profundo, acento magenta
+// =============================================
+
+:host {
+  --mew-bg:          #0d0b1a;
+  --mew-surface:     #1a1630;
+  --mew-border:      rgba(180, 100, 255, 0.25);
+  --mew-pink:        #e8005a;
+  --mew-pink-hover:  #ff1a6e;
+  --mew-purple-glow: rgba(140, 60, 255, 0.35);
+  --mew-pink-glow:   rgba(232, 0, 90, 0.25);
+  --mew-text:        #f0ecff;
+  --mew-text-muted:  rgba(200, 185, 240, 0.65);
+  --mew-accent:      #c05af0;
+}
+
+.login-content {
+  --background: var(--mew-bg);
+  --color: var(--mew-text);
+  overflow: hidden;
+}
+
+// ── Fondo con glow ambiental ──────────────────
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+
+  &--top {
+    width: 300px;
+    height: 300px;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--mew-purple-glow);
+  }
+
+  &--bottom {
+    width: 250px;
+    height: 250px;
+    bottom: -60px;
+    right: -40px;
+    background: var(--mew-pink-glow);
+  }
+}
+
+// ── Contenedor principal ──────────────────────
+.login-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px 28px 32px;
+  gap: 0;
+}
+
+// ── Sección de marca ──────────────────────────
+.brand-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.logo-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #d44aff, #8b1aaa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 30px rgba(180, 60, 255, 0.5),
+    0 0 60px rgba(180, 60, 255, 0.2);
+  margin-bottom: 18px;
+}
+
+.logo-icon {
+  font-size: 36px;
+}
+
+.brand-name {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  color: var(--mew-pink);
+  margin: 0 0 8px;
+  text-shadow: 0 0 20px rgba(232, 0, 90, 0.6);
+}
+
+.brand-tagline {
+  font-size: 13.5px;
+  color: var(--mew-text-muted);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+// ── Sección de formulario ─────────────────────
+.form-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mew-text-muted);
+  padding-left: 2px;
+}
+
+.input-wrapper {
+  position: relative;
+  border: 1px solid var(--mew-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: var(--mew-accent);
+    box-shadow: 0 0 0 3px rgba(192, 90, 240, 0.15);
+  }
+
+  &--password {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.mew-input {
+  --background: transparent;
+  --color: var(--mew-text);
+  --placeholder-color: rgba(200, 185, 240, 0.35);
+  --placeholder-opacity: 1;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 14px;
+  --padding-bottom: 14px;
+  font-size: 14px;
+  width: 100%;
+}
+
+.toggle-password {
+  background: none;
+  border: none;
+  padding: 0 14px;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--mew-text-muted);
+  flex-shrink: 0;
+}
+
+// ── Botón principal ───────────────────────────
+.btn-ingresar {
+  --background: var(--mew-pink);
+  --background-activated: var(--mew-pink-hover);
+  --background-hover: var(--mew-pink-hover);
+  --border-radius: 10px;
+  --color: #fff;
+  --padding-top: 18px;
+  --padding-bottom: 18px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: capitalize;
+  margin-top: 4px;
+  box-shadow: 0 4px 24px rgba(232, 0, 90, 0.45);
+
+  &::part(native) {
+    border-radius: 10px;
+  }
+}
+
+// ── Links del pie ─────────────────────────────
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.register-link {
+  font-size: 13.5px;
+  color: var(--mew-text-muted);
+  margin: 0;
+
+  .link-accent {
+    color: var(--mew-pink);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.employee-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--mew-text-muted);
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--mew-text);
+  }
+
+  .employee-icon {
+    font-size: 15px;
+  }
+}

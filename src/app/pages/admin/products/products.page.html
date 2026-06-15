@@ -1,0 +1,57 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <button class="back-btn" (click)="goBack()">←</button>
+      <div class="header-title">
+        <h1 class="page-title">Productos</h1>
+        <p class="page-subtitle">{{ products.length }} productos en menú</p>
+      </div>
+      <button class="add-btn" (click)="addProduct()">+</button>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="bg-glow bg-glow--top"></div>
+  <div class="page-wrapper">
+
+    <div class="search-box">
+      <span>🔍</span>
+      <input class="search-input" placeholder="Buscar producto..." [(ngModel)]="searchQuery" />
+    </div>
+
+    <div class="categories-scroll">
+      <button *ngFor="let cat of categories" class="cat-chip" [class.cat-chip--active]="activeCategory === cat.key" (click)="activeCategory = cat.key">
+        {{ cat.label }}
+      </button>
+    </div>
+
+    <div class="product-list">
+      <div class="product-card" *ngFor="let p of filteredProducts" [class.product-card--off]="!p.available">
+
+        <div class="product-row">
+          <div class="product-emoji">{{ p.emoji }}</div>
+          <div class="product-info">
+            <p class="product-name">{{ p.name }}</p>
+            <p class="product-meta">Ventas: {{ p.sales }} · Cat: {{ p.category }}</p>
+          </div>
+          <div class="product-actions">
+            <p class="product-price" (click)="editPrice(p)">${{ p.price }} ✏️</p>
+            <div class="toggle-row">
+              <span class="toggle-label">{{ p.available ? 'Activo' : 'Oculto' }}</span>
+              <div class="mew-toggle" [class.mew-toggle--on]="p.available" (click)="toggleAvailable(p)">
+                <div class="toggle-thumb"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="empty-state" *ngIf="filteredProducts.length === 0">
+        <p>🌑 Sin resultados</p>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

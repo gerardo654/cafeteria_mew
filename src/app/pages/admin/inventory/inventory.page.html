@@ -1,0 +1,63 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <button class="back-btn" (click)="goBack()">←</button>
+      <div class="header-title">
+        <h1 class="page-title">Inventario</h1>
+        <p class="page-subtitle">Cafetería Mew</p>
+      </div>
+      <div class="alert-badge" *ngIf="lowStockCount > 0">
+        ⚠️ {{ lowStockCount }}
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="bg-glow bg-glow--top"></div>
+  <div class="page-wrapper">
+
+    <!-- Buscador -->
+    <div class="search-box">
+      <span>🔍</span>
+      <input class="search-input" placeholder="Buscar ingrediente..." [(ngModel)]="searchQuery" />
+    </div>
+
+    <!-- Categorías -->
+    <div class="categories-scroll">
+      <button
+        *ngFor="let cat of categories"
+        class="cat-chip"
+        [class.cat-chip--active]="activeCategory === cat.key"
+        (click)="activeCategory = cat.key"
+      >{{ cat.label }}</button>
+    </div>
+
+    <!-- Lista -->
+    <div class="item-list">
+      <div class="inv-card" *ngFor="let item of filteredItems" [ngClass]="'inv-card--' + stockStatus(item)">
+        <div class="inv-row">
+          <div class="inv-emoji">{{ item.emoji }}</div>
+          <div class="inv-info">
+            <p class="inv-name">{{ item.name }}</p>
+            <p class="inv-meta">{{ item.stock }} / mín. {{ item.minStock }} {{ item.unit }}</p>
+            <div class="stock-track">
+              <div class="stock-fill" [ngClass]="'stock-fill--' + stockStatus(item)" [style.width.%]="stockPercent(item)"></div>
+            </div>
+          </div>
+          <div class="inv-status">
+            <span class="status-chip" [ngClass]="'status-chip--' + stockStatus(item)">
+              {{ stockStatus(item) === 'ok' ? '✓ OK' : stockStatus(item) === 'low' ? '⚠ Bajo' : '🔴 Crítico' }}
+            </span>
+            <button class="edit-btn" (click)="adjustStock(item)">✏️</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredItems.length === 0">
+        <p>🌑 Sin resultados</p>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

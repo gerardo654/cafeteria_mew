@@ -1,0 +1,76 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <button class="back-btn" (click)="logout()">←</button>
+      <div class="header-title">
+        <h1 class="panel-title">Panel Empleado</h1>
+        <p class="panel-subtitle">Cafetería Mew · Turno activo</p>
+      </div>
+      <div class="status-dot" [class.status-dot--online]="isOnline"></div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="employee-content">
+
+  <div class="bg-glow bg-glow--top"></div>
+
+  <div class="employee-wrapper">
+
+    <!-- Contadores de estado -->
+    <div class="counters-row">
+      <div class="counter-card counter-card--recibido">
+        <span class="counter-number">{{ count('recibido') }}</span>
+        <span class="counter-label">Recibido</span>
+      </div>
+      <div class="counter-card counter-card--preparacion">
+        <span class="counter-number">{{ count('preparacion') }}</span>
+        <span class="counter-label">En preparación</span>
+      </div>
+      <div class="counter-card counter-card--listo">
+        <span class="counter-number">{{ count('listo') }}</span>
+        <span class="counter-label">Listo ✓</span>
+      </div>
+    </div>
+
+    <!-- Lista de órdenes -->
+    <div class="orders-list">
+      <div
+        class="order-card"
+        *ngFor="let order of orders"
+        [ngClass]="'order-card--' + order.status"
+      >
+        <!-- Encabezado de la orden -->
+        <div class="order-header">
+          <div class="order-customer">{{ order.customer }}</div>
+          <span class="order-badge" [ngClass]="'order-badge--' + order.status">
+            {{ statusLabels[order.status] }}
+          </span>
+        </div>
+
+        <p class="order-meta">#{{ order.id }} · {{ order.time }}</p>
+
+        <!-- Items -->
+        <div class="order-items">
+          <div class="order-item" *ngFor="let item of order.items">
+            <span class="item-emoji">{{ item.emoji }}</span>
+            <span class="item-name">{{ item.name }}<span *ngIf="item.qty > 1"> x{{ item.qty }}</span></span>
+          </div>
+        </div>
+
+        <!-- Botón de acción -->
+        <button
+          class="btn-advance"
+          [class.btn-advance--done]="isCompleted(order.status)"
+          (click)="advanceStatus(order)"
+          [disabled]="isCompleted(order.status)"
+        >
+          {{ nextLabel(order.status) }}
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

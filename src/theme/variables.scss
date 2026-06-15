@@ -1,2 +1,53 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+/*
+ * CAFETERÍA MEW — Variables globales Ionic
+ * Agregar en src/theme/variables.scss
+ */
+
+:root {
+  /* ── Paleta Mew ── */
+  --ion-background-color:        #0d0b1a;
+  --ion-background-color-rgb:    13, 11, 26;
+
+  --ion-text-color:              #f0ecff;
+  --ion-text-color-rgb:          240, 236, 255;
+
+  --ion-color-primary:           #e8005a;
+  --ion-color-primary-rgb:       232, 0, 90;
+  --ion-color-primary-shade:     #cc004f;
+  --ion-color-primary-tint:      #ff1a6e;
+
+  --ion-color-secondary:         #c05af0;
+  --ion-color-secondary-rgb:     192, 90, 240;
+  --ion-color-secondary-shade:   #a84ed4;
+  --ion-color-secondary-tint:    #cc6bf2;
+
+  --ion-color-tertiary:          #8b1aaa;
+
+  --ion-color-success:           #2dd36f;
+  --ion-color-warning:           #ffc409;
+  --ion-color-danger:            #eb445a;
+
+  --ion-font-family:             'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ── Surface colors ── */
+  --ion-card-background:         #1a1630;
+  --ion-item-background:         transparent;
+  --ion-toolbar-background:      #0d0b1a;
+  --ion-tab-bar-background:      #130f24;
+  --ion-tab-bar-border-color:    rgba(180, 100, 255, 0.2);
+}
+
+/* Modo oscuro reforzado */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color:     #0d0b1a;
+    --ion-text-color:           #f0ecff;
+  }
+}
+
+/* Reset de listas en ion-content */
+ion-list {
+  --ion-item-border-color: rgba(180, 100, 255, 0.15);
+}

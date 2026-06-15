@@ -1,0 +1,62 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <button class="back-btn" (click)="goBack()">←</button>
+      <div class="header-title">
+        <h1 class="page-title">Empleados</h1>
+        <p class="page-subtitle">{{ employees.length }} en nómina</p>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="page-content">
+  <div class="bg-glow bg-glow--top"></div>
+  <div class="page-wrapper">
+
+    <!-- Contadores -->
+    <div class="counters-row">
+      <div class="counter-card counter-card--green">
+        <span class="counter-number">{{ activeCount }}</span>
+        <span class="counter-label">Activos</span>
+      </div>
+      <div class="counter-card counter-card--yellow">
+        <span class="counter-number">{{ restCount }}</span>
+        <span class="counter-label">Descanso</span>
+      </div>
+      <div class="counter-card counter-card--muted">
+        <span class="counter-number">{{ inactiveCount }}</span>
+        <span class="counter-label">Inactivos</span>
+      </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="categories-scroll">
+      <button *ngFor="let f of filters" class="cat-chip" [class.cat-chip--active]="activeFilter === f.key" (click)="activeFilter = f.key">
+        {{ f.label }}
+      </button>
+    </div>
+
+    <!-- Lista -->
+    <div class="emp-list">
+      <div class="emp-card" *ngFor="let emp of filteredEmployees" [ngClass]="'emp-card--' + emp.status">
+        <div class="emp-row">
+          <div class="emp-avatar">{{ emp.emoji }}</div>
+          <div class="emp-info">
+            <p class="emp-name">{{ emp.name }}</p>
+            <p class="emp-meta">{{ emp.role }} · Turno {{ emp.shift }}</p>
+            <p class="emp-orders">🧾 {{ emp.ordersToday }} pedidos hoy</p>
+          </div>
+          <div class="emp-right">
+            <span class="status-chip" [ngClass]="'status-chip--' + emp.status">
+              {{ emp.status === 'activo' ? '🟢' : emp.status === 'descanso' ? '🟡' : '🔴' }}
+              {{ emp.status }}
+            </span>
+            <button class="edit-btn" (click)="changeStatus(emp)">✏️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

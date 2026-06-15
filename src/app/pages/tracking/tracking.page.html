@@ -1,0 +1,84 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <button class="back-btn" (click)="goBack()">←</button>
+      <div class="header-title">
+        <h1 class="tracking-title">Seguimiento</h1>
+        <p class="tracking-subtitle">Pedido #{{ order?.id }}</p>
+      </div>
+      <div class="header-spacer"></div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="tracking-content">
+
+  <div class="bg-glow bg-glow--top"></div>
+
+  <div class="tracking-wrapper">
+
+    <!-- Tarjeta de estado actual -->
+    <!-- Tarjeta de estado actual -->
+    <div class="status-card" *ngIf="order" [ngClass]="'status-card--' + order.status">
+      <div class="status-icon">{{ currentEmoji }}</div>
+      <div class="status-info">
+        <p class="status-title">{{ currentStatus.title }}</p>
+        <p class="status-subtitle">{{ currentStatus.subtitle }}</p>
+      </div>
+    </div>
+
+    <!-- Stepper -->
+    <div class="stepper-card">
+      <div class="stepper">
+        <ng-container *ngFor="let step of steps; let i = index; let last = last">
+
+          <!-- Nodo del paso -->
+          <div class="step-node-wrapper">
+            <div class="step-node" [ngClass]="'step-node--' + stepState(step.key)">
+              <span *ngIf="stepState(step.key) === 'done'">✓</span>
+              <span *ngIf="stepState(step.key) === 'active'">{{ step.emoji }}</span>
+              <span *ngIf="stepState(step.key) === 'pending'">✓</span>
+            </div>
+            <p class="step-label" [ngClass]="'step-label--' + stepState(step.key)">
+              {{ step.label }}
+            </p>
+          </div>
+
+          <!-- Línea conectora -->
+          <div *ngIf="!last" class="step-line" [ngClass]="{'step-line--done': stepState(step.key) === 'done'}"></div>
+
+        </ng-container>
+      </div>
+    </div>
+
+    <!-- Tiempo estimado -->
+    <div class="info-card">
+      <div class="info-card-left">
+        <p class="info-label">Tiempo estimado</p>
+        <p class="info-value">{{ estimatedTime }}</p>
+      </div>
+      <div class="info-card-icon">⏱️</div>
+    </div>
+
+    <!-- Resumen del pedido -->
+    <div class="summary-card">
+      <h2 class="summary-title">Resumen del pedido</h2>
+
+      <div class="summary-items" *ngIf="orderItems.length > 0">
+        <div class="summary-item" *ngFor="let c of orderItems">
+          <span class="summary-item-name">{{ c.item.emoji }} {{ c.item.name }} x{{ c.qty }}</span>
+          <span class="summary-item-price">${{ c.item.price * c.qty }}</span>
+        </div>
+      </div>
+
+      <div class="summary-divider"></div>
+
+      <div class="summary-total">
+        <span class="total-label">Total</span>
+        <span class="total-amount">${{ orderTotal }}</span>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

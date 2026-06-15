@@ -1,0 +1,80 @@
+<ion-header class="ion-no-border mew-header">
+  <ion-toolbar>
+    <div class="header-inner">
+      <button class="back-btn" (click)="goBack()">←</button>
+      <div class="header-title">
+        <span>🛒</span>
+        <h1 class="cart-title">Mi Carrito</h1>
+      </div>
+      <div class="items-badge">{{ cartCount }} items</div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="cart-content">
+
+  <div class="bg-glow bg-glow--top"></div>
+
+  <!-- Estado vacío -->
+  <div class="empty-state" *ngIf="isEmpty">
+    <span class="empty-emoji">🌙</span>
+    <p class="empty-text">
+      Tu carrito está vacío.<br>
+      <strong>¡Agrega algo del menú!</strong>
+    </p>
+  </div>
+
+  <!-- Lista de items -->
+  <div class="cart-list" *ngIf="!isEmpty">
+    <div class="cart-item" *ngFor="let c of cart">
+      <div class="item-emoji">{{ c.item.emoji }}</div>
+      <div class="item-info">
+        <p class="item-name">{{ c.item.name }}</p>
+        <p class="item-price">${{ c.item.price * c.qty }}</p>
+      </div>
+      <div class="item-controls">
+        <button class="qty-btn" (click)="decrement(c)">−</button>
+        <span class="qty-value">{{ c.qty }}</span>
+        <button class="qty-btn" (click)="increment(c)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notas -->
+  <div class="notes-section">
+    <label class="notes-label">Notas para el pedido</label>
+    <div class="notes-wrapper">
+      <textarea
+        class="notes-input"
+        placeholder="Instrucciones adicionales para tu pedido..."
+        [(ngModel)]="notes"
+        rows="3"
+      ></textarea>
+    </div>
+  </div>
+
+</ion-content>
+
+<!-- Footer fijo -->
+<div class="cart-footer">
+  <div class="footer-summary">
+    <div class="summary-col">
+      <span class="summary-label">Subtotal</span>
+      <span class="summary-amount">${{ subtotal }}</span>
+    </div>
+    <div class="summary-col summary-col--right">
+      <span class="summary-label">Tiempo estimado</span>
+      <span class="summary-time">⏱ 15–20 min</span>
+    </div>
+  </div>
+
+  <ion-button
+    expand="block"
+    class="btn-confirm"
+    (click)="confirmOrder()"
+    [disabled]="isEmpty || isConfirming"
+  >
+    <span *ngIf="!isConfirming">Confirmar pedido ✨</span>
+    <span *ngIf="isConfirming">Procesando...</span>
+  </ion-button>
+</div>

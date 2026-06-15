@@ -1,0 +1,74 @@
+<ion-content [fullscreen]="true" class="login-content">
+
+  <!-- Fondo con glow -->
+  <div class="bg-glow bg-glow--top"></div>
+  <div class="bg-glow bg-glow--bottom"></div>
+
+  <div class="login-wrapper">
+
+    <!-- Logo y título -->
+    <div class="brand-section">
+      <div class="logo-circle">
+        <span class="logo-icon">🐾</span>
+      </div>
+      <h1 class="brand-name">Cafetería Mew</h1>
+      <p class="brand-tagline">Donde lo oscuro sabe delicioso</p>
+    </div>
+
+    <!-- Formulario -->
+    <div class="form-section">
+
+      <div class="field-group">
+        <label class="field-label">Correo electrónico</label>
+        <div class="input-wrapper">
+          <ion-input
+            type="email"
+            placeholder="tu@correo.com"
+            [(ngModel)]="email"
+            class="mew-input"
+          ></ion-input>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Contraseña</label>
+        <div class="input-wrapper input-wrapper--password">
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            placeholder="••••••••"
+            [(ngModel)]="password"
+            class="mew-input"
+          ></ion-input>
+          <button class="toggle-password" (click)="togglePassword()" type="button">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+      </div>
+
+      <ion-button
+        expand="block"
+        class="btn-ingresar"
+        (click)="onLogin()"
+        [disabled]="isLoading"
+      >
+        <span *ngIf="!isLoading">Ingresar</span>
+        <span *ngIf="isLoading">Entrando...</span>
+      </ion-button>
+
+    </div>
+
+    <!-- Links del pie -->
+    <div class="footer-links">
+      <p class="register-link">
+        ¿No tienes cuenta?
+        <span class="link-accent" (click)="onRegister()">Regístrate</span>
+      </p>
+      <div class="employee-link" (click)="onEmployeeAccess()">
+        <span class="employee-icon">🔑</span>
+        <span>Acceso empleados</span>
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>
